@@ -12,7 +12,7 @@
     'maintainer': 'SNS Software LTD',
     'depends': ['pos_neatworldpay', 'sale', 'account', 'payment', 'account_payment'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/payment_provider_data.xml',
         'views/sale_order_views.xml',
         'views/account_move_views.xml',

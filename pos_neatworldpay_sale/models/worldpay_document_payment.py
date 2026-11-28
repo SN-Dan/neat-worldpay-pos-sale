@@ -252,8 +252,9 @@ class WorldpayDocumentPayment(models.AbstractModel):
         write_vals = {}
         if provider.journal_id != journal:
             write_vals['journal_id'] = journal.id
-        if provider.state == 'disabled':
-            write_vals['state'] = 'test'
+        if not provider.active:
+            write_vals['active'] = True
+            write_vals['is_live'] = False
         if write_vals:
             provider.write(write_vals)
         # Always ensure the line exists (inverse may no-op if journal was already set).
@@ -287,6 +288,7 @@ class WorldpayDocumentPayment(models.AbstractModel):
 
     def _complete_sale_orders_via_register(self, tx):
         """Confirm/invoice SOs if needed, then register the charged amount onto unpaid invoices."""
+        tx = tx.with_context(payment_safe_write=True)
         for order in tx.sale_order_ids.filtered(lambda o: o.state in ('draft', 'sent')):
             order.with_context(send_email=True).action_confirm()
 
@@ -317,6 +319,7 @@ class WorldpayDocumentPayment(models.AbstractModel):
         return True
 
     def _complete_invoices_via_register(self, tx):
+        tx = tx.with_context(payment_safe_write=True)
         unpaid = tx.invoice_ids.filtered(lambda m: m.state == 'posted' and m.payment_state != 'paid')
         if unpaid:
             payments = self._register_document_payments(unpaid, amount=tx.amount, provider=tx.provider_id)
@@ -334,7 +337,7 @@ class WorldpayDocumentPayment(models.AbstractModel):
             return False
         self._ensure_provider_journal(tx.provider_id, pos_payment_method)
         if tx.state != 'done':
-            tx._set_done()
+            tx.with_context(payment_safe_write=True)._set_done()
         if tx.is_post_processed:
             return True
         # Finalize disabled — always use register payment flow.

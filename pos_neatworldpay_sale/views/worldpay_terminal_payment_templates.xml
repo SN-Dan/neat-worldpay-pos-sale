@@ -114,12 +114,12 @@
             </div>
             <script type="text/javascript">
                 (function () {
-                    const terminalId = "<t t-esc='terminal_id'/>";
-                    const transactionId = "<t t-esc='transaction_id'/>";
-                    const wizardId = <t t-esc='wizard_id'/>;
-                    const wizardType = "<t t-esc='wizard_type'/>";
-                    const paymentMethodId = <t t-esc='payment_method_id'/>;
-                    const isRefund = "<t t-esc='is_refund'/>" === "True";
+                    const terminalId = "<t t-out='terminal_id'/>";
+                    const transactionId = "<t t-out='transaction_id'/>";
+                    const wizardId = <t t-out='wizard_id'/>;
+                    const wizardType = "<t t-out='wizard_type'/>";
+                    const paymentMethodId = <t t-out='payment_method_id'/>;
+                    const isRefund = "<t t-out='is_refund'/>" === "True";
 
                     const waitingWrap = document.getElementById('worldpayWaitingWrap');
                     const resultWrap = document.getElementById('worldpayResultWrap');

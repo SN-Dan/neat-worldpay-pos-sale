@@ -13,7 +13,7 @@ class WorldpayTerminalRefundWizard(models.TransientModel):
         'pos.payment.method',
         string='Terminal',
         required=True,
-        domain=[('use_payment_terminal', '=', 'neatworldpay')],
+        domain=[('payment_provider', '=', 'neatworldpay')],
     )
     payment_method_locked = fields.Boolean(default=False, readonly=True)
     currency_id = fields.Many2one('res.currency', readonly=True)
