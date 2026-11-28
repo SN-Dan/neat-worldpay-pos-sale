@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_worldpay_terminal_payment_wizard,access.worldpay.terminal.payment.wizard,worldpay.terminal.payment.wizard,base.group_user,crud,
+access_worldpay_terminal_refund_wizard,access.worldpay.terminal.refund.wizard,worldpay.terminal.refund.wizard,base.group_user,crud,
